@@ -8,14 +8,15 @@
           <include name="validateDifferentPassowrd"/>
           <include name="validationtNewsLetterStatus"/>
           <include name="providingOnlyMandatoryField"/>
+          <include name="verifyPlaceholder"/>
           <include name="pageObjectSetup"/>
           <include name="closeDriver"/>
-          <include name="navigateToDifferentWay"/>
           <include name="registeration"/>
+          <include name="navigateByKewBoard"/>
+          <include name="navigateToDifferentWay"/>
           <include name="registrationwithInvldEmail"/>
-          <include name="RegisterwithExsisting"/>
           <include name="driversetup"/>
-          <include name="registrationwithInvldPhone"/>
+          <include name="RegisterwithExsisting"/>
         </methods>
       </class> <!-- testCases.AccountRegisteration -->
     </classes>

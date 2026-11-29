@@ -10,10 +10,10 @@
     <classes>
       <class name="testCases.AccountRegisteration">
         <methods>
+          <include name="verifyPlaceholder"/>
           <include name="pageObjectSetup"/>
           <include name="closeDriver"/>
           <include name="driversetup"/>
-          <include name="registrationwithInvldPhone" invocation-numbers="0 1 2 3 4"/>
         </methods>
       </class> <!-- testCases.AccountRegisteration -->
     </classes>

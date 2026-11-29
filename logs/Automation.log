@@ -292,3 +292,24 @@
 2026-11-13 19:22:59 [main] INFO  AccountRegisteration - Verify Resgistration URL 
 2026-11-13 19:23:00 [main] INFO  AccountRegisteration - Test Case 10
 2026-11-13 19:23:10 [main] INFO  AccountRegisteration - Test Case 10
+2026-11-29 18:14:34 [main] INFO  AccountRegisteration - Verify Resgistration URL 
+2026-11-29 18:14:34 [main] INFO  AccountRegisteration - Verify that user navigate by kewboard buttons
+2026-11-29 18:14:45 [main] INFO  AccountRegisteration - Test case 11 Completed
+2026-11-29 18:14:48 [main] INFO  AccountRegisteration - Continue Without Entering Confirm Password Test completed successfully
+2026-11-29 18:22:28 [main] INFO  AccountRegisteration - Verify Resgistration URL 
+2026-11-29 18:22:28 [main] INFO  AccountRegisteration - Verify that user navigate by kewboard buttons
+2026-11-29 18:22:37 [main] INFO  AccountRegisteration - Test case 11 Completed
+2026-11-29 18:22:42 [main] INFO  AccountRegisteration - Continue Without Entering Confirm Password Test completed successfully
+2026-11-29 19:06:46 [main] INFO  AccountRegisteration - Verify Resgistration URL 
+2026-11-29 19:06:46 [main] INFO  AccountRegisteration - Verify that user navigate by kewboard buttons
+2026-11-29 19:06:56 [main] INFO  AccountRegisteration - Test case 11 Completed
+2026-11-29 19:06:59 [main] INFO  AccountRegisteration - Continue Without Entering Confirm Password Test completed successfully
+2026-11-29 19:07:01 [main] INFO  AccountRegisteration - Verify Resgistration URL 
+2026-11-29 19:07:01 [main] INFO  AccountRegisteration - Verify that input Field has correct Placeholder
+2026-11-29 19:09:18 [main] INFO  AccountRegisteration - Verify Resgistration URL 
+2026-11-29 19:09:18 [main] INFO  AccountRegisteration - Verify that user navigate by kewboard buttons
+2026-11-29 19:09:30 [main] INFO  AccountRegisteration - Test case 11 Completed
+2026-11-29 19:09:35 [main] INFO  AccountRegisteration - Continue Without Entering Confirm Password Test completed successfully
+2026-11-29 19:09:37 [main] INFO  AccountRegisteration - Verify Resgistration URL 
+2026-11-29 19:09:37 [main] INFO  AccountRegisteration - Verify that input Field has correct Placeholder
+2026-11-29 19:09:40 [main] INFO  AccountRegisteration - Test Case 13 Pass

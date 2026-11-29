@@ -1,5 +1,6 @@
 package testCases;
 
+import org.openqa.selenium.Keys;
 import org.testng.Assert;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Ignore;
@@ -327,7 +328,8 @@ public class AccountRegisteration extends DriverSetup {
 		home.clickRegister();
 
 	}
-    //Bug
+
+	// Bug
 	@Ignore
 	@Test(priority = 7, dataProviderClass = DataProviders.class, dataProvider = "Phones")
 	public void registrationwithInvldPhone(String phones) {
@@ -355,7 +357,8 @@ public class AccountRegisteration extends DriverSetup {
 			home.clickRegister();
 		} else {
 			softassert.assertEquals(actualUrlString1, expecetdUrlString1,
-					"Registration Page URL does not Match means user is created with invalid Phones:- Test Case Faile for " + phones+" Number");
+					"Registration Page URL does not Match means user is created with invalid Phones:- Test Case Faile for "
+							+ phones + " Number");
 			home.clickMyAccount();
 			myaccount.clickLogout();
 			myaccount.clickOnlogoutcontBtns();
@@ -364,6 +367,85 @@ public class AccountRegisteration extends DriverSetup {
 
 		softassert.assertNotNull(register.telePhoneWarnMsg(),
 				"Warning Message is not Appears for Invalid Phone Number");
+
+	}
+
+	@Test(priority = 7)
+	public void navigateByKewBoard() {
+		home.clickMyAccount();
+		home.clickRegister();
+		String expecetdUrlString = "https://tutorialsninja.com/demo/index.php?route=account/register";
+		String actualUrlString = DriverManager.getDriver().getCurrentUrl();
+		logger.info("Verify Resgistration URL ");
+		Assert.assertEquals(actualUrlString, expecetdUrlString, "Registration Page URL does not Match");
+		logger.info("Verify that user navigate by kewboard buttons");
+		String firstname = faker.name().firstName();
+		String lastName = faker.name().lastName();
+		String phoneNumber = faker.phoneNumber().cellPhone();
+		String password = faker.internet().password(5, 10);
+		String email = faker.internet().safeEmailAddress();
+
+		register.enterFirstName(firstname);
+		mouse.keyDown(Keys.TAB).keyUp(Keys.TAB).perform();
+		register.enterLastName(lastName);
+		mouse.keyDown(Keys.TAB).keyUp(Keys.TAB).perform();
+		register.enterEmail(email);
+		mouse.keyDown(Keys.TAB).keyUp(Keys.TAB).perform();
+		register.enterTephoneNumber(phoneNumber);
+		mouse.keyDown(Keys.TAB).keyUp(Keys.TAB).perform();
+		register.enterPassword(password);
+		mouse.keyDown(Keys.TAB).keyUp(Keys.TAB).perform();
+		register.enterCnfrmPassword(password);
+		register.newsLetterYes();
+		mouse.keyDown(Keys.TAB).keyUp(Keys.TAB).perform();
+		mouse.keyDown(Keys.TAB).keyUp(Keys.TAB).perform();
+		register.clickPrivacyPolicycheckbox();
+		mouse.keyDown(Keys.TAB).keyUp(Keys.TAB).perform();
+		mouse.keyDown(Keys.ENTER).keyUp(Keys.ENTER).perform();
+
+		String currentUrl = DriverManager.getDriver().getCurrentUrl();
+		String expectedHomeUrl = "https://tutorialsninja.com/demo/index.php?route=account/success";
+		Assert.assertEquals(currentUrl, expectedHomeUrl, "Ueser is not created");
+		logger.info("Test case 11 Completed");
+
+		home.clickMyAccount();
+		myaccount.clickLogout();
+		myaccount.clickOnlogoutcontBtns();
+
+		String currentUrl1 = DriverManager.getDriver().getCurrentUrl();
+		String expectedHomeUrl1 = "https://tutorialsninja.com/demo/index.php?route=common/home";
+		Assert.assertEquals(currentUrl1, expectedHomeUrl1, "Home Page is not opened");
+		logger.info("Continue Without Entering Confirm Password Test completed successfully");
+
+	}
+
+	@Test(priority = 8)
+	public void verifyPlaceholder() {
+		home.clickMyAccount();
+		home.clickRegister();
+		String expecetdUrlString = "https://tutorialsninja.com/demo/index.php?route=account/register";
+		String actualUrlString = DriverManager.getDriver().getCurrentUrl();
+		logger.info("Verify Resgistration URL ");
+		Assert.assertEquals(actualUrlString, expecetdUrlString, "Registration Page URL does not Match");
+		logger.info("Verify that input Field has correct Placeholder");
+		Assert.assertEquals(register.firstNamePlaceholder.getAttribute("placeholder"), "First Name",
+				"First Name Placeholder not matched");
+		Assert.assertEquals(register.lastNamePlaceholder.getAttribute("placeholder"), "Last Name",
+				"Last Name Placeholder not matched");
+		Assert.assertEquals(register.emailPlaceholder.getAttribute("placeholder"), "E-Mail",
+				"Email Placeholder not matched");
+		Assert.assertEquals(register.telePhonePlaceholder.getAttribute("placeholder"), "Telephone",
+				"TelePhone Placeholder not matched");
+		Assert.assertEquals(register.passwordPlaceholder.getAttribute("placeholder"), "Password",
+				"Password Placeholder not matched");
+		Assert.assertEquals(register.confrmPasswordPlaceholder.getAttribute("placeholder"), "Password Confirm",
+				"Password Confirm Placeholder not matched");
+		register.clickOnHomeIcon();
+
+		String currentUrl1 = DriverManager.getDriver().getCurrentUrl();
+		String expectedHomeUrl1 = "https://tutorialsninja.com/demo/index.php?route=common/home";
+		Assert.assertEquals(currentUrl1, expectedHomeUrl1, "Home Page is not opened");
+		logger.info("Test Case 13 Pass");
 
 	}
 }

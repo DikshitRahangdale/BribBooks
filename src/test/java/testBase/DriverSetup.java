@@ -24,6 +24,7 @@ import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterClass;
@@ -42,6 +43,7 @@ public class DriverSetup {
 	public Faker faker;
 	public JavascriptExecutor js;
 	public SoftAssert softassert;
+	public Actions mouse;
 
 	@BeforeClass(groups = { "Smoke", "Sanity", "Regression" })
 	@Parameters({ "browsers", "os" })
@@ -125,6 +127,7 @@ public class DriverSetup {
 		DriverManager.getDriver().manage().deleteAllCookies();
 		DriverManager.getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 		wait = new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(10));
+		mouse=new Actions(DriverManager.getDriver());
 		js = (JavascriptExecutor) DriverManager.getDriver();
 		softassert = new SoftAssert();
 		DriverManager.getDriver().get(pr.getProperty("appUrl")); // reading URL from properties file

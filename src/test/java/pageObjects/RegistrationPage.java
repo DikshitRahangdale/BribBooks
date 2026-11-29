@@ -74,6 +74,26 @@ public class RegistrationPage extends ConstructorBase {
 
 	@FindBy(css = ".alert-dismissible")
 	WebElement existingaccountwarningMsg;
+	
+	@FindBy(xpath="//*[@for='input-firstname']/following-sibling::div/input[@id='input-firstname']")
+	public WebElement firstNamePlaceholder;
+	
+	@FindBy(xpath="//*[@for='input-lastname']/following-sibling::div/input[@id='input-lastname']")
+	public WebElement lastNamePlaceholder;
+	
+	@FindBy(xpath="//*[@for='input-email']/following-sibling::div/input[@id='input-email']")
+	public WebElement emailPlaceholder;
+	
+	@FindBy(xpath="//*[@for='input-telephone']/following-sibling::div/input[@id='input-telephone']")
+	public WebElement telePhonePlaceholder;
+	
+	@FindBy(xpath="//*[@for='input-password']/following-sibling::div/input[@id='input-password']")
+	public WebElement passwordPlaceholder;
+	
+	@FindBy(xpath="//*[@for='input-confirm']/following-sibling::div/input[@id='input-confirm']")
+	public WebElement confrmPasswordPlaceholder;
+	
+	
 
 	public RegistrationPage(WebDriver driver, WebDriverWait wait) {
 		super(driver); // call the base or parent class constructor
